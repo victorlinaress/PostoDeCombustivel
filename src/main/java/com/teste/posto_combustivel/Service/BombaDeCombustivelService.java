@@ -5,10 +5,14 @@ import com.teste.posto_combustivel.Infrasctructure.repositories.BombaDeCombustiv
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 import static org.springframework.data.jpa.domain.AbstractPersistable_.id;
 
 @Service
 @RequiredArgsConstructor
+
+
 
 public class BombaDeCombustivelService {
     private final BombaDeCombustivelRepository bombaDeCombustivelRepository;
@@ -17,6 +21,11 @@ public class BombaDeCombustivelService {
         bombaDeCombustivelRepository.save(bombasDeCombustiveis);
 
     }
+
+    public List<BombasDeCombustiveis> buscarBombasDeCombustivel() {
+        return bombaDeCombustivelRepository.findAll();
+    }
+
 
     public BombasDeCombustiveis buscarBombaCombustivelPorId(Integer id) {
         return bombaDeCombustivelRepository.findById(id)
